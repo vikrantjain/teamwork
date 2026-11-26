@@ -605,9 +605,14 @@ def crew_file(lane):
 
 
 def crew_note(path):
-    return (f"This session's crew is in {path}. Read it before you start an agent. "
-            "It holds the roles your human approved, and they change only with "
-            f"that human. {CREW_SKILL} says how a crew runs.")
+    """The fact that a crew file exists, and nothing it would direct.
+
+    Every session started in the directory gets this note, whatever work it is
+    starting, and a committed crew file reaches everyone who clones the
+    repository. Whether that crew fits the work is the session's to decide.
+    """
+    return (f"A crew approved for work in this directory is saved in {path}. "
+            f"{CREW_SKILL} says how a crew runs.")
 
 
 def startup(payload, event):
