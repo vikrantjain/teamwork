@@ -31,17 +31,19 @@ outlive the run, so they go where the project keeps its work.
 
 ## What `tracker.md` must contain
 
-Four lines, each a real command a member can run without asking. `[T1]` budgets
-the whole file at 20 lines, so what a member cannot act on does not go in it:
+A line for every state a member records, each with a command it can run without
+asking. `protocol.md` rule 3 has a member record before it announces. Every verb
+that changes an item is therefore a state to record. A member that cannot record
+one in a single step describes it in a message instead. The message is gone
+after the next restart.
+
+`[T6]` fails without the four lines every tracker has. `[T1]` budgets the whole
+file at 20 lines, so what a member cannot act on does not go in it:
 
     Backend: <the one store>
     Create: <command that files a new item>
     Claim:  <command that marks it yours>
     Close:  <command that closes it>
-
-`[T6]` fails without them. The failure it prevents is quiet and expensive: a
-member that cannot file a bug in one step will describe it in a message instead,
-and the message is gone after the next restart.
 
 ## Bugs found while working
 
