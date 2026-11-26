@@ -22,7 +22,7 @@ prevents a failure that nobody sees happen. An agent that holds the plan and
 also does the work fills its context with every part. A compaction then drops
 parts of the plan. Nothing reports the loss. An agent that checks its own part
 reads what it meant to write, not what it wrote. Its check passes the mistakes
-it made.
+it made. Work where neither failure can happen unseen needs no crew.
 
 Holding the plan includes writing the spec, which says what the finished work
 must do. Every part is built from it and checked against it. The agent holding
