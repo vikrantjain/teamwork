@@ -65,8 +65,8 @@ marketplace that member never added fails with nothing to try next.
 9. **Make every lane's next start identified.** These sessions started before
    the team existed, so none carries `TEAMWORK_LANE`. Under one shared tree the
    hook has no other way to tell them apart, and it allows their every write.
-   Write each lane's settings file and print its restart command, as
-   `${CLAUDE_PLUGIN_ROOT}/skills/team-design/references/launching.md` says. The
+   Follow `${CLAUDE_PLUGIN_ROOT}/skills/team-design/references/launching.md`
+   for the settings files and the restart commands. The
    restart command resumes a session by its lane's name, so ask the human to run
    `/rename <lane>` first in any session not already named for its lane. Its
    quoted `/teamwork:join` sends the `JOIN` that the roster is written from. Say

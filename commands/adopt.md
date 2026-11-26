@@ -31,9 +31,8 @@ never agreed to a boundary will cross it.
 
 **Count an adopted session as unenforced until it restarts.** It started before
 the team existed, so it carries no lane, and the boundary hook allows every write
-it cannot attribute to a lane. Write each lane's settings file and print its
-restart command, as the adoption reference's last step says. Name the sessions
-not yet restarted.
+it cannot attribute to a lane. Follow the adoption reference's last step for its
+next start.
 
 Lead your report with **overlapping paths**. Two sessions writing one path is the
 failure this plugin exists to prevent, and this is the moment it becomes visible.
