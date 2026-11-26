@@ -24,8 +24,8 @@ Resolving the lane, first match wins:
        Claude Code applies that `env` to the session, so it reaches this hook as
        an ordinary variable and nothing here reads the file.
     2. The name of the directory the session started in, wherever a lane has a
-       tree of its own. Under worktrees, never the checkout holding the team
-       root, which is the lead's.
+       tree of its own, and only while a run is live. Under worktrees, never
+       the checkout holding the team root, which is the lead's.
     3. Nothing, and then it allows every write and says so once.
 
 Every directory here is the one the session started in, $CLAUDE_PROJECT_DIR,
@@ -110,8 +110,13 @@ is what re-states the lane.
 The startup note is given only while a run is live. Finishing keeps the team
 root, so without that test every later session in the project would be told it
 is on a team, and pay for the note in context. A run is live when the session
-carries either variable, resolves a lane, or the team root holds `roster.md`,
-which is this run's state and goes when the run finishes.
+carries either variable, or the team root holds `roster.md`, which is this
+run's state and goes when the run finishes.
+
+Rung 2 of the lane waits for the same test. Under separate repositories and
+separate directories a lane's directory outlives the run, and so does the team
+root. Read from the name alone, every later session started there would be held
+to a finished team's lane and told to join a lead that is gone.
 
 The crew note is the one exception. A session on no team has nothing else that
 gives its crew back after a compaction. The file exists only once a human
@@ -406,6 +411,12 @@ def lane_has_own_directory(root):
 BY_DIRECTORY = "the name of the directory it started in"
 
 
+def run_is_live(root):
+    """Whether this team's run is under way, rather than finished or not begun."""
+    return bool(os.environ.get("TEAMWORK_ROOT")) or os.path.exists(
+        os.path.join(root, "roster.md"))
+
+
 def resolve_lane(root, cwd):
     """The lane this session is, and how it was decided.
 
@@ -421,7 +432,7 @@ def resolve_lane(root, cwd):
     named = os.environ.get("TEAMWORK_LANE")
     if named in lanes:
         return named, "$TEAMWORK_LANE"
-    if lane_has_own_directory(root) and cwd:
+    if lane_has_own_directory(root) and cwd and run_is_live(root):
         here = os.path.realpath(cwd)
         base = os.path.basename(here)
         leads = (workspace_is_worktrees(root)
@@ -604,8 +615,7 @@ def startup(payload, event):
     root = find_team_root(home)
     lane, how = resolve_lane(root, home) if root else (None, None)
     named = os.environ.get("TEAMWORK_LANE")
-    live = root and (lane or named or os.environ.get("TEAMWORK_ROOT")
-                     or os.path.exists(os.path.join(root, "roster.md")))
+    live = root and (named or run_is_live(root))
     if not live:
         crew = crew_file(None)
         if crew:

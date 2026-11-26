@@ -100,6 +100,13 @@ class HookCase(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(text)
 
+    def live(self, root=None):
+        """Mark the run under way, as the lead's roster.md does until the finish.
+
+        A lane named only by its directory is resolved on a live run alone.
+        """
+        open(os.path.join(root or self.root, "roster.md"), "w").close()
+
     def edit(self, rel, lane="api", tool="Write"):
         return run({"hook_event_name": "PreToolUse", "cwd": self.repo,
                     "tool_name": tool,
@@ -259,6 +266,7 @@ class TestLaneResolution(HookCase):
         with open(os.path.join(root, "charter.md"), "w", encoding="utf-8") as fh:
             fh.write(CHARTER.format(root=root).replace(
                 "one worktree per lane", "separate directories"))
+        self.live(root)
         out, _ = run({"hook_event_name": "PreToolUse",
                       "cwd": os.path.join(base, "api"), "tool_name": "Write",
                       "tool_input": {"file_path": os.path.join(root, "roles/api.md")}},
@@ -303,14 +311,36 @@ class TestLaneFromDirectoryName(HookCase):
                 fh.write(text)
         return base, root
 
-    def crossing(self, base, root, lane_dir):
+    def crossing(self, base, root, lane_dir, env=None, event="PreToolUse"):
         """The lane named by its directory reaching for the other lane's path."""
         os.makedirs(os.path.join(base, lane_dir), exist_ok=True)
-        return run({"hook_event_name": "PreToolUse",
+        return run({"hook_event_name": event,
                     "cwd": os.path.join(base, lane_dir),
                     "tool_name": "Write",
                     "tool_input": {"file_path": os.path.join(base, "web/app.tsx")}},
-                   env={"TEAMWORK_ROOT": root})
+                   env={"TEAMWORK_ROOT": root} if env is None else env)
+
+    def test_a_finished_team_holds_no_directory_to_its_lane(self):
+        """Finishing deletes roster.md and keeps the team root and the lanes' directories.
+
+        A session started in one of them later is on no team, so it is neither
+        denied the other lane's paths nor told to join a lead that is gone.
+        """
+        base, root = self.plain("separate directories")
+        here = {"CLAUDE_PROJECT_DIR": os.path.join(base, "api")}
+        for event in ("PreToolUse", "SessionStart"):
+            with self.subTest(event=event):
+                out, _ = self.crossing(base, root, "api", env=here, event=event)
+                self.assertEqual(out, {})
+
+    def test_a_live_run_still_names_a_lane_started_without_the_variables(self):
+        """roster.md is there for as long as the run is, so the backstop holds."""
+        base, root = self.plain("separate repositories")
+        self.live(root)
+        out, _ = self.crossing(base, root, "api",
+                               env={"CLAUDE_PROJECT_DIR": os.path.join(base, "api")})
+        self.assertEqual(out.get("permissionDecision"), "deny")
+        self.assertIn("You are api", out["permissionDecisionReason"])
 
     def test_separate_directories_resolve_by_name(self):
         base, root = self.plain("separate directories")
@@ -373,6 +403,7 @@ class TestTeamRootResolution(HookCase):
         stale = os.path.join(tree, ".teamwork", "roles", "web.md")
         with open(stale, "w", encoding="utf-8") as fh:
             fh.write(ROLE_WEB.replace("- web/**", "- db/migrations/**"))
+        self.live()
         out, _ = run({"hook_event_name": "PreToolUse", "cwd": tree,
                       "tool_name": "Write",
                       "tool_input": {"file_path": os.path.join(tree, "db/migrations/1.sql")}})
@@ -381,6 +412,7 @@ class TestTeamRootResolution(HookCase):
 
     def test_the_startup_note_names_the_main_copy(self):
         tree = self.worktree("web")
+        self.live()
         out, _ = run({"hook_event_name": "SessionStart", "cwd": tree})
         self.assertIn(self.root, out.get("additionalContext", ""))
 
@@ -925,6 +957,7 @@ class TestSessionDirectory(HookCase):
         """Rung 2 reads the name of the directory the session started in."""
         api = self.worktree("api")
         os.makedirs(os.path.join(api, "web"))
+        self.live()
         out, _ = run({"hook_event_name": "PreToolUse",
                       "cwd": os.path.join(api, "web"), "tool_name": "Write",
                       "tool_input": {"file_path": os.path.join(api, "web/app.tsx")}},
