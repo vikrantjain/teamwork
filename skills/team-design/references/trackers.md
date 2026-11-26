@@ -13,10 +13,13 @@ means two places to look, and an item in the place nobody checks is a lost item.
 2. **A plan file that already tracks itself**, when the project keeps one. Some
    carry item ids, ownership and a status of their own. Use those rules as
    written, and do not restate them in the charter.
-3. **`<team root>/backlog.md`**, a minimal fallback beside the contracts. One
-   item per line: id, one-line outcome, owning lane, and what done means. This is
-   the rung for a project that tracks nothing yet, including one with no version
-   control at all.
+3. **One backlog file per lane**, a minimal fallback for a project that tracks
+   nothing yet, including one with no version control at all. Each file holds
+   its lane's items, one per line: id, one-line outcome, what done means, and
+   state. Put each file in its lane's `Owns`, outside the team root. Only the
+   lead writes the team root, so no member could claim an item in a backlog
+   kept there. One file for every lane would have an editor per lane, and two
+   editors of one file lose work.
 
 ## What is never the backend
 

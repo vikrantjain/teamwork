@@ -35,10 +35,7 @@ A lane is parked when all four hold. Anything less is a stop, not a park.
    sent with `notify_when_idle` also tells you when one exits without answering.
 3. Append the friction that arrives, and refresh `roster.md` from the answers.
 4. Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/validate_team.py "<team root>"`.
-5. Commit the team root only when it is under version control and the tracker is
-   a file inside it. The contracts are already committed, and nothing else in a
-   park is new.
-6. **Name every lane that did not answer.** An unparked lane left work in a state
+5. **Name every lane that did not answer.** An unparked lane left work in a state
    only the human can now go and look at.
 
 A lane may park itself while the team runs on. The lead marks it in `roster.md`
