@@ -3,8 +3,7 @@
 A Claude Code plugin that runs several Claude Code sessions as one team on one
 goal. It sizes the team from the work, gives each session a set of paths it
 owns, and denies a session's write to a path another session owns. Inside each
-session, on a team or not, it splits the work among a crew of agents, unless
-the change is small enough to check at a glance.
+session, on a team or not, it splits the work among a crew of agents.
 
 It is for anyone running two or more Claude Code sessions in parallel on one
 project, and the work does not have to be software. Claude Code already lets
@@ -37,11 +36,10 @@ lead updates it.
 - **Asks where lanes have to agree, and gives that agreement a file and one
   owner.** An interface written nowhere has one version in each lane, and the
   mismatch shows only when the work is put together.
-- **Runs a session's work as a crew when it needs one.** The agent holding the
-  plan does no part of the work, and no agent checks its own part. You approve
-  the crew's roles. They are saved in the session's directory and named again
-  after every compaction. A change small enough to check at a glance runs
-  without a crew.
+- **Runs each session's work as a crew.** The agent holding the plan does no
+  part of the work, and no agent checks its own part. You approve the crew's
+  roles. They are saved in the session's directory and named again after every
+  compaction.
 - **Keeps work items in the project's own tracker**: GitHub issues, a plan file
   that tracks itself, or a file board when the project has neither.
 - **Keeps the rules small enough to reload.** A member's whole start is
