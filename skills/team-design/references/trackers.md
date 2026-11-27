@@ -14,12 +14,9 @@ means two places to look, and an item in the place nobody checks is a lost item.
    carry item ids, ownership and a status of their own. Use those rules as
    written, and do not restate them in the charter.
 3. **One backlog file per lane**, a minimal fallback for a project that tracks
-   nothing yet, including one with no version control at all. Each file holds
-   its lane's items, one per line: id, one-line outcome, what done means, and
-   state. Put each file in its lane's `Owns`, outside the team root. Only the
-   lead writes the team root, so no member could claim an item in a backlog
-   kept there. One file for every lane would have an editor per lane, and two
-   editors of one file lose work.
+   nothing yet, including one with no version control at all. Put each file in
+   its lane's `Owns`, outside the team root. Only the lead writes the team root,
+   so no member could claim an item in a backlog kept there.
 
 ## What is never the backend
 
