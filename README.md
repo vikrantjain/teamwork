@@ -15,8 +15,10 @@ reads. The lead ends up holding every session's context and becomes the
 bottleneck. This plugin is the method that prevents all three.
 
 A single session has a failure of its own. Its main agent does all of the work.
-Its context fills up, and nobody but that agent checks what it did. The crew
-prevents that, so the plugin is also for a session working without a team.
+Its context grows with every part for as long as the session runs. The growth
+degrades its work and its decisions. Nobody but that agent checks what it did.
+The crew prevents that, so the plugin is also for a session working without a
+team.
 
 The plugin is pre-1.0. A minor version may change what a team root must
 contain. A team formed under an older version can then fail validation until its

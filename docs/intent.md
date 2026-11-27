@@ -18,8 +18,9 @@ It supports multiple separate agent sessions that interact with each other
 through Claude's messaging.
 
 A session left to itself usually does all of its work in its main agent. That
-agent's context fills up. The agent that did the work is the only one that
-checks it.
+agent's context grows with every part of the work, for as long as the session
+runs. The growth degrades its work and its decisions. The agent that did the
+work is the only one that checks it.
 
 The plugin gives every session a way to split its own work among agents, in
 roles with clear boundaries. A lane decides its own roles and how it keeps them
