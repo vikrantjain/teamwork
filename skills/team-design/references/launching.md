@@ -82,7 +82,9 @@ human pasted the line.
 
 The two variables are what let the boundary hook deny a write to a path another
 lane owns. The lane's settings file sets the same two at every later start.
-Without either, the hook falls back to the lane's directory name. Under one
+Without `TEAMWORK_LANE`, the hook falls back to the lane's directory name. It
+does so only while `TEAMWORK_ROOT` is set or the team root holds `roster.md`,
+so after a fresh clone it has nothing to fall back to. Under one
 shared tree there is no such fallback, so it allows every write rather than
 blocking one it cannot attribute.
 
