@@ -87,6 +87,3 @@ roles, and nothing outside the lane enforces that division.
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/crew/references/delegation.md` — the ways a
   session hands work to agents, and what each can and cannot do.
-
-Each path is written in full because the working directory at runtime is the
-user's project, not this plugin.

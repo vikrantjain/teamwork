@@ -170,6 +170,3 @@ flight invalidate that work.
 - `${CLAUDE_PLUGIN_ROOT}/skills/team-design/references/finishing.md` — landing the work and disbanding.
 - `${CLAUDE_PLUGIN_ROOT}/skills/team-design/references/retro.md` — the optimization loop.
 - `${CLAUDE_PLUGIN_ROOT}/skills/team-design/references/adoption.md` — putting contracts around a running team.
-
-Each path is written in full because the working directory at runtime is the
-user's project, not this plugin.

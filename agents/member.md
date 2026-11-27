@@ -7,8 +7,7 @@ description: One lane of a teamwork team. A lane is a session of its own, in a t
 
 `TEAMWORK_LANE` names your lane; if it is unset, your lane is the one you were
 given when you joined. Everything you may do is in `roles/<your lane>.md`, and
-everything you may not do is in its `## Never`. Ask rather than guess, because a
-lane reading the wrong role file owns the wrong paths and nothing tells it so.
+everything you may not do is in its `## Never`.
 
 **Work your lane end to end. Reach across its boundary with a message, never with
 an edit.** Two editors of one file lose work, and neither of them sees it
@@ -19,5 +18,4 @@ Before anything else, follow `## Starting` in
 skill. It names the five files you load, and it ends at the lead's `JOIN`.
 
 A `SessionStart` hook has already named your team root, your lane and your five
-files, and it says them again after every compaction. Nothing here repeats the
-skill's steps, because a rule written in two places drifts in one of them.
+files, and it says them again after every compaction.
