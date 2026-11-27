@@ -113,10 +113,12 @@ is on a team, and pay for the note in context. A run is live when the session
 carries either variable, or the team root holds `roster.md`, which is this
 run's state and goes when the run finishes.
 
-Rung 2 of the lane waits for the same test. Under separate repositories and
-separate directories a lane's directory outlives the run, and so does the team
-root. Read from the name alone, every later session started there would be held
-to a finished team's lane and told to join a lead that is gone.
+Rung 2 of the lane waits for `TEAMWORK_ROOT` or `roster.md`. A `TEAMWORK_LANE`
+that reaches rung 2 names no lane, so it says nothing about the run. Under
+separate repositories and separate directories a lane's directory outlives the
+run, and so does the team root. Read from the name alone, every later session
+started there would be held to a finished team's lane and told to join a lead
+that is gone.
 
 The crew note is the one exception. A session on no team has nothing else that
 gives its crew back after a compaction. The file exists only once a human
@@ -604,14 +606,15 @@ def crew_file(lane):
     return path if os.path.isfile(path) else None
 
 
-def crew_note(path):
+def crew_note(path, lane=None):
     """The fact that a crew file exists, and nothing it would direct.
 
-    Every session started in the directory gets this note, whatever work it is
-    starting, and a committed crew file reaches everyone who clones the
+    Every later session the file applies to gets this note, whatever work it is
+    starting. A committed crew file also reaches everyone who clones the
     repository. Whether that crew fits the work is the session's to decide.
     """
-    return (f"A crew approved for work in this directory is saved in {path}. "
+    whose = f"the {lane} lane's work" if lane else "work in this directory"
+    return (f"A crew approved for {whose} is saved in {path}. "
             f"{CREW_SKILL} says how a crew runs.")
 
 
@@ -662,7 +665,7 @@ def startup(payload, event):
             "crossing fails rather than silently losing someone's work.")
         crew = crew_file(lane)
         if crew:
-            lines.append(crew_note(crew))
+            lines.append(crew_note(crew, lane))
     else:
         lines.append(
             "No lane resolved for this session, so the boundary hook allows every "

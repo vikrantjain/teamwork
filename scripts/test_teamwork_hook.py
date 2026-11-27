@@ -864,6 +864,7 @@ class TestCrew(HookCase):
                                       "CLAUDE_PROJECT_DIR": self.repo})
         self.assertIn(os.path.join(self.repo, ".claude", "crew-api.md"), text)
         self.assertIn(os.path.join("skills", "crew", "SKILL.md"), text)
+        self.assertIn("the api lane's work", text)
 
     def test_a_compaction_names_it_again(self):
         self.write(".claude/crew-api.md", "# api crew\n")
