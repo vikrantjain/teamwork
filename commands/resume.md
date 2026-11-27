@@ -59,27 +59,8 @@ using its own commands: every item blocked on another lane. These are what the
 team was in the middle of, and they are the one thing a park is supposed to have
 preserved.
 
-**4. Print the restart commands for the human**, one per lane, identical but for
-the lane name and its working directory, every path absolute and `--add-dir` on
-all of them. A relative path resolves against whatever directory the command is
-pasted into and says nothing when it misses, which starts a lane that cannot read
-its own contracts:
-
-    cd "<lane's working directory>" && TEAMWORK_LANE=<lane> TEAMWORK_ROOT="<team root>" \
-      claude --agent teamwork:member --add-dir "<team root>" -r <lane> "/teamwork:join <lane>"
-
-`-r <lane>` resumes the lane's own conversation by its name, and the quoted join
-runs in it. For a lane whose session is gone, such as after a fresh clone, print
-`-n <lane>` instead. `-r` finds no session there and opens an empty picker. The
-parking reference above says how to tell the two apart. A relaunch that drops the
-two variables starts a lane the boundary hook cannot identify, so it runs
-unenforced and nothing says so at the time. One that drops both `-r` and `-n`
-starts a lane nobody can address under the name the charter uses.
-
-A lane that ran in the background restarts by its session id, never by `-r`.
-`${CLAUDE_PLUGIN_ROOT}/skills/team-design/references/launching.md` shows the
-command. `-r` there starts a copy of the conversation that has lost the lane's
-name.
+**4. Print each lane's restart command for the human**, as the parking
+reference says.
 
 **Read the tracker, never the work.** Resuming is not catching up on diffs. The
 lanes read their own items; you hold the map.

@@ -41,11 +41,8 @@ clean merge is not a working one. Under one shared tree or separate directories
 there is nothing to merge; report what is uncommitted or unsaved and where each
 lane's work sits.
 
-**Ask before clearing any lane's settings file.** Name each lane directory whose
-`.claude/settings.local.json` still carries `TEAMWORK_LANE` and `TEAMWORK_ROOT`,
-and remove the two only on the human's yes. The file is in the user's own
-directory. One left in place makes every later session there a lane of this
-finished team, so say that when the answer is no.
+**Ask before clearing any lane's settings file**, as step 6 of the finishing
+reference says.
 
 **Print the commands and stop.** The merges, the `git worktree remove` calls and
 the branch deletions are the human's to run. Merging changes the product and
