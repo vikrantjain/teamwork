@@ -14,6 +14,11 @@ can be derived from the principle, which is why it is written down.
 - **A subagent has `SendMessage` and no `ListAgents`.** A message it sends to
   another session goes out under its session's name. The answer is delivered to
   the session's main conversation, not to the subagent.
+- **A launch that names no effort does not run at the session's effort.** It
+  runs at the level the user's settings give the launch's model, when they give
+  one. A launch that names an effort runs at it. Nothing reads the crew file, so
+  a role's model and effort reach its agent only when its launch passes them.
+  Verified against 2.1.332.
 
 ## Teammates
 

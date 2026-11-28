@@ -86,4 +86,5 @@ roles, and nothing outside the lane enforces that division.
 ## Further detail
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/crew/references/delegation.md` — the ways a
-  session hands work to agents, and what each can and cannot do.
+  session hands work to agents, what each can and cannot do, and which effort
+  an agent runs at when its launch names none.

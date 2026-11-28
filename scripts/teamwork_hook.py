@@ -107,6 +107,17 @@ from a PostCompact hook, so context returned from one goes nowhere.
 SessionStart already fires after a compaction, with source `compact`, and that
 is what re-states the lane.
 
+There is no branch for the Agent tool. Nothing here checks a session's model or
+effort either. What a crew file holds is the session's choice, so the plugin
+defines no model or effort line to match a launch against. A hook that required
+every launch to name an effort would force a crew whose human chose none to pick
+one on its own judgment. Such a hook sees only the effort a launch asks for. The
+CLI can cap that effort or lower it before the agent runs. The main session's
+model and effort are the human's own settings, changed with `/model` and
+`/effort` at any turn. Catching that change takes a check on every prompt, in
+every project the plugin is installed in. What a launch runs at when it names no
+effort is in skills/crew/references/delegation.md.
+
 The startup note is given only while a run is live. Finishing keeps the team
 root, so without that test every later session in the project would be told it
 is on a team, and pay for the note in context. A run is live when the session
